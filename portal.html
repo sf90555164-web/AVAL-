@@ -921,7 +921,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     <div class="cto-ctrl-row" style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d2d2d7;padding:7px 16px 6px;">
       <!-- 第一行：搜尋 + 共計 + 匯出 -->
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
-        <input type="text" id="cto-search" placeholder="搜尋 PO / 客戶 / 備註…" oninput="CTO.filter()"
+        <input type="text" id="cto-search" placeholder="搜尋 PO / Apple PO# / 客戶 / 備註…" oninput="CTO.filter()"
           style="border:1px solid #d2d2d7;border-radius:8px;padding:6px 12px;font-size:13px;flex:1;min-width:0;">
         <span id="cto-count" style="font-size:12px;color:#86868b;white-space:nowrap;flex-shrink:0;"></span>
         <button onclick="CTO.exportExcel()" style="display:flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid #0071e3;border-radius:8px;background:#fff;color:#0071e3;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;" onmouseover="this.style.background='#e8f1ff'" onmouseout="this.style.background='#fff'">
@@ -945,6 +945,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
           <th onclick="CTO.sortBy('date')" data-col="date" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;white-space:nowrap;cursor:pointer;user-select:none;">下單日期 <span class="cto-sort-icon">↕</span></th>
           <th onclick="CTO.sortBy('po')" data-col="po" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;white-space:nowrap;cursor:pointer;user-select:none;">舊AVAL PO <span class="cto-sort-icon">↕</span></th>
           <th onclick="CTO.sortBy('newPo')" data-col="newPo" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;white-space:nowrap;cursor:pointer;user-select:none;">新AVAL PO <span class="cto-sort-icon">↕</span></th>
+          <th onclick="CTO.sortBy('applePo')" data-col="applePo" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;white-space:nowrap;cursor:pointer;user-select:none;">Apple PO# <span class="cto-sort-icon">↕</span></th>
           <th onclick="CTO.sortBy('partNum')" data-col="partNum" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;white-space:nowrap;cursor:pointer;user-select:none;">料號 <span class="cto-sort-icon">↕</span></th>
           <th onclick="CTO.sortBy('model')" data-col="model" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;cursor:pointer;user-select:none;">機型 <span class="cto-sort-icon">↕</span></th>
           <th onclick="CTO.sortBy('name')" data-col="name" style="position:sticky;top:74px;z-index:10;background:#f0f0f5;padding:8px 12px;text-align:left;border-bottom:1px solid #d2d2d7;cursor:pointer;user-select:none;">品名 <span class="cto-sort-icon">↕</span></th>
@@ -1523,6 +1524,7 @@ const CTO = (() => {
     const sf = document.getElementById('cto-status-filter').value;
     filtered = CTO_ORDERS.filter(r => {
       if (q && !((r.po||'').toLowerCase().includes(q) || (r.newPo||'').toLowerCase().includes(q) ||
+                 (r.applePo||'').toLowerCase().includes(q) ||
                  (r.customer||'').toLowerCase().includes(q) ||
                  (r.remarks||'').toLowerCase().includes(q) ||
                  (r.name||'').toLowerCase().includes(q) ||
@@ -1569,6 +1571,7 @@ const CTO = (() => {
       }
       else if (sortCol==='po')  { av=+a.po||0;       bv=+b.po||0; }
       else if (sortCol==='newPo'){ av=+a.newPo||0;    bv=+b.newPo||0; }
+      else if (sortCol==='applePo') { av=a.applePo||''; bv=b.applePo||''; }
       else if (sortCol==='partNum') { av=a.partNum||''; bv=b.partNum||''; }
       else if (sortCol==='model')   { av=a.model||'';   bv=b.model||''; }
       else if (sortCol==='name')    { av=a.name||'';    bv=b.name||''; }
@@ -1599,6 +1602,7 @@ const CTO = (() => {
         <td style="padding:8px 12px;color:#86868b;white-space:nowrap;">${r.date||''}</td>
         <td style="padding:8px 12px;font-family:monospace;font-size:12px;">${r.po}</td>
         <td style="padding:8px 12px;font-family:monospace;font-size:12px;color:#0071e3;">${r.newPo||''}</td>
+        <td style="padding:8px 12px;font-family:monospace;font-size:12px;">${r.applePo||''}</td>
         <td style="padding:8px 12px;font-family:monospace;font-size:12px;">${r.partNum||''}</td>
         <td style="padding:8px 12px;">${r.model||''}</td>
         <td style="padding:8px 12px;">${r.name||''}</td>
@@ -1640,7 +1644,7 @@ const CTO = (() => {
             <span class="cto-m-qty">× ${r.qty||0}</span>
           </div>
           <div class="cto-m-name">${r.name||''}</div>
-          <div class="cto-m-meta">${r.model||''} · ${r.partNum||''}</div>
+          <div class="cto-m-meta">${r.model||''} · ${r.partNum||''}${r.applePo?(' · Apple PO# '+r.applePo):''}</div>
           <div class="cto-m-footer">
             <span class="cto-m-status ${stClass}">${stLabel}</span>
             ${info ? `<span class="cto-m-info">${info}</span>` : ''}
@@ -1664,7 +1668,7 @@ const CTO = (() => {
 
   function exportExcel() {
     // Build CSV with BOM for Excel UTF-8 compatibility
-    const headers = ['下單日期','舊AVAL PO','新AVAL PO','料號','機型','品名','客戶','訂購數量','出貨狀態','預計到貨'];
+    const headers = ['下單日期','舊AVAL PO','新AVAL PO','Apple PO#','料號','機型','品名','客戶','訂購數量','出貨狀態','預計到貨'];
     const statusLabel = r => {
       const fgs = getFgs(r);
       const d = fgs.reduce((s,f) => s+(f.qty_delivered||0), 0);
@@ -1683,7 +1687,7 @@ const CTO = (() => {
         ? '"' + s.replace(/"/g,'""') + '"' : s;
     };
     const rows = [headers, ...filtered.map(r => [
-      r.date||'', r.po||'', r.newPo||'', r.partNum||'', r.model||'', r.name||'',
+      r.date||'', r.po||'', r.newPo||'', r.applePo||'', r.partNum||'', r.model||'', r.name||'',
       [r.customer,r.remarks].filter(Boolean).join(' · ')||'', r.qty||0,
       statusLabel(r), edd(r)
     ])];
