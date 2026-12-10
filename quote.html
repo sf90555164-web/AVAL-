@@ -42,7 +42,7 @@ input.r{text-align:right}input.c{text-align:center}
 .sign input{width:9em;border-bottom:1px dashed #bbb}
 @media (max-width:600px){.logo{height:44px;top:14px}.head h1{font-size:17px;padding-left:60px}.paper{padding:18px 10px}table{font-size:11px}td,th{padding:4px}}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:0} /* 不留頁邊，瀏覽器就沒地方印網址、標題、日期 */
   body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bar,.pick,.cust,.noprint{display:none!important}
   .paper{box-shadow:none;padding:0 3px;max-width:none}
@@ -85,7 +85,7 @@ tfoot td{background:var(--soft);font-weight:700;color:var(--ink)}
   table{font-size:12px}td,th{padding:6px 4px}th{font-size:11px}#tamt{font-size:13px}
 }
 @media print{
-  body{background:#fff;padding:0}
+  body{background:#fff;padding:12mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .bar,.cust,.pick{display:none!important}
   .paper{max-width:none;padding:0 3px;border:0;border-radius:0;box-shadow:none}
   .head h1{font-size:30px}
