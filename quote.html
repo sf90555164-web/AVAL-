@@ -92,6 +92,50 @@ tfoot td{background:var(--soft);font-weight:700;color:var(--ink)}
   table{font-size:14px}td,th{padding:7px 9px}th{font-size:13px}#tamt{font-size:16px}
   .notes{font-size:13px}
 }
+/* 工具列放在各自對應的表格上方 */
+.cust{margin:0 0 8px;justify-content:flex-end;align-items:center;gap:6px}
+.cust .lbl{font-size:13px;color:#6e6e73}
+.cust select{flex:0 1 220px;min-width:140px;font-size:13px;padding:4px 6px}
+.cust button{font-size:12px;padding:4px 10px;border-radius:7px}
+.pick{margin:0 0 8px}
+.pick input{font-size:14px;padding:8px 12px}
+/* 緊湊版面：品名盡量一行，減少跨頁 */
+.paper{padding-top:28px}
+.head{min-height:76px;padding-bottom:10px;margin-bottom:16px}
+.head h1{font-size:30px}
+.logo{height:62px}
+table{font-size:14px}
+td,th{padding:6px 8px}
+.info{margin-bottom:16px}
+.goods{font-size:13.5px}
+.goods td{padding:5px 7px}
+.goods th{font-size:13px;padding:7px 4px}
+.notes{margin-top:14px;font-size:13.5px;padding:8px 14px}
+.pay{margin-top:12px}
+.bank{width:42%}.stamp{width:22%}
+.sign{margin-top:24px}
+@media (max-width:600px){
+  .head{min-height:60px}
+  .head h1{font-size:19px}
+  .logo{height:40px;top:6px}
+  .goods{font-size:11px}.goods td{padding:4px 3px}.goods th{font-size:10px;padding:5px 2px}
+  .cust{justify-content:flex-start}
+}
+.ptext{display:none}
+@media print{
+  /* 列印改用一般文字，列高依紙張寬度計算，不沿用螢幕上的高度 */
+  .goods textarea{display:none}
+  .ptext{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;min-height:1.4em}
+  .cust,.pick{display:none!important}
+  body{padding:10mm}
+  .paper{padding:0 3px}
+  .head h1{font-size:26px}
+  table{font-size:12.5px}td,th{padding:4px 7px}
+  .goods{font-size:12px}.goods td{padding:3px 6px}.goods th{font-size:11.5px;padding:5px 3px}
+  .notes{font-size:12px;margin-top:10px;padding:6px 12px}
+  .bank{width:40%}.stamp{width:20%}
+  .sign{margin-top:22px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -103,20 +147,17 @@ tfoot td{background:var(--soft);font-weight:700;color:var(--ink)}
   <button id="clear">清除</button>
   <button id="print" class="on">列印／存 PDF</button>
 </div>
+<div class="paper">
+  <div class="head"><img class="logo" id="logo" alt="公司 logo"><h1 id="title"></h1></div>
 <div class="cust">
+  <span class="lbl">常用客戶</span>
   <select id="cust" aria-label="常用客戶"></select>
-  <button id="csave">儲存目前客戶</button>
+  <button id="csave">儲存</button>
   <button id="cdel">刪除</button>
   <button id="cexport">匯出</button>
   <button id="cimport">匯入</button>
   <input type="file" id="cfile" accept=".json,application/json" hidden>
 </div>
-<div class="pick">
-  <input id="q" placeholder="搜尋價格表加入品項（品名、品號、AVAL料號），帶入經銷報價，可再改價" autocomplete="off">
-  <div id="hits"></div>
-</div>
-<div class="paper">
-  <div class="head"><img class="logo" id="logo" alt="公司 logo"><h1 id="title"></h1></div>
   <table class="info">
     <colgroup><col style="width:15%"><col style="width:45%"><col style="width:15%"><col style="width:25%"></colgroup>
     <tr><td class="k">客戶名稱</td><td><input class="f" data-k="name"></td><td class="k">連絡電話</td><td><input class="f" data-k="tel"></td></tr>
@@ -125,8 +166,12 @@ tfoot td{background:var(--soft);font-weight:700;color:var(--ink)}
     <tr><td class="k">email</td><td><input class="f" data-k="email"></td><td class="k">統一編號</td><td><input class="f" data-k="taxid"></td></tr>
     <tr><td class="k">地址</td><td colspan="3"><input class="f" data-k="addr"></td></tr>
   </table>
-  <table>
-    <colgroup><col style="width:52%"><col style="width:18%"><col style="width:11%"><col style="width:19%"></colgroup>
+<div class="pick">
+  <input id="q" placeholder="＋ 加入品項：輸入品名、品號或 AVAL料號" autocomplete="off">
+  <div id="hits"></div>
+</div>
+  <table class="goods">
+    <colgroup><col style="width:62%"><col style="width:13%"><col style="width:8%"><col style="width:17%"></colgroup>
     <thead><tr><th>品名</th><th id="pricehead"></th><th>數量</th><th>折扣小計(含稅)</th></tr></thead>
     <tbody id="items"></tbody>
     <tfoot><tr><td></td><td class="c">合計</td><td class="c" id="tqty">0</td><td class="r" id="tamt">$0</td></tr></tfoot>
@@ -168,7 +213,7 @@ function totals(){
 }
 function renderItems(){
   $('#items').innerHTML=d().items.map((it,i)=>`<tr>
-    <td><textarea rows="1" data-i="${i}" data-f="name">${esc(it.name)}</textarea></td>
+    <td><textarea rows="1" data-i="${i}" data-f="name">${esc(it.name)}</textarea><div class="ptext" data-pt="${i}">${esc(it.name)}</div></td>
     <td><input class="f r" inputmode="numeric" data-i="${i}" data-f="price" value="${esc(it.price)}"></td>
     <td><input class="f c" inputmode="numeric" data-i="${i}" data-f="qty" value="${esc(it.qty)}"></td>
     <td class="r"><span data-sub="${i}"></span><button class="del noprint" data-del="${i}" title="刪除">✕</button></td></tr>`).join('');
@@ -188,7 +233,7 @@ function render(){
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.k) d().fields[t.dataset.k]=t.value;
-  else if(t.dataset.f){d().items[t.dataset.i][t.dataset.f]=t.value; if(t.tagName==='TEXTAREA')grow(t); totals();}
+  else if(t.dataset.f){d().items[t.dataset.i][t.dataset.f]=t.value; if(t.tagName==='TEXTAREA'){grow(t);document.querySelector(`[data-pt="${t.dataset.i}"]`).textContent=t.value;} totals();}
   else if(t.id==='notes'){d().notes=t.value;grow(t);}
 });
 let found=[];
@@ -234,7 +279,7 @@ function storeC(a){
 function pickClean(c){const o={};CF.forEach(k=>o[k]=String(c[k]||'').trim());return o;}
 function listC(selected){
   const a=loadC();
-  $('#cust').innerHTML=`<option value="">${a.length?'選擇常用客戶（'+a.length+'）':'尚無常用客戶，填好資料後按「儲存目前客戶」'}</option>`
+  $('#cust').innerHTML=`<option value="">${a.length?'選擇常用客戶（'+a.length+'）':'尚未儲存任何客戶'}</option>`
     +a.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
   $('#cust').value=selected||'';
 }
