@@ -52,6 +52,46 @@ input.r{text-align:right}input.c{text-align:center}
   .sign input{border:0}
   tr,.pay,.notes,.sign{break-inside:avoid}
 }
+/* 版面美化：公司主色 */
+:root{--accent:#cf4a33;--soft:#fbeae6;--ink:#5a2318;--line:#d9d2d0}
+body.wiin{--accent:#4c7fb5;--soft:#e9f1f9;--ink:#1f3d66;--line:#ced6df}
+body{background:#eef0f3;padding-top:18px}
+.bar,.cust,.pick,.paper{max-width:860px}
+button{font-size:14px;border-radius:9px;transition:filter .15s}
+button:hover{filter:brightness(.95)}
+button.on{background:var(--accent);border-color:var(--accent)}
+.cust select{font-size:14px;border-radius:9px}
+.pick{margin-bottom:16px}
+.pick input{font-size:15px;padding:12px 16px;background:#fff6d9;border:1.5px solid #e8c766;border-radius:10px;outline:none}
+.pick input::placeholder{color:#8a7432}
+.pick input:focus{background:#fffbea;border-color:#d4a514;box-shadow:0 0 0 3px rgba(232,199,102,.35)}
+.paper{padding:40px 38px 44px;border-radius:12px;border-top:6px solid var(--accent);box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.head{border-bottom:2px solid var(--accent);padding-bottom:16px;margin-bottom:24px;min-height:94px}
+.head h1{font-size:34px;letter-spacing:4px;color:#1d1d1f}
+.logo{height:76px}
+table{font-size:16px}
+td,th{border-color:var(--line);padding:10px 11px}
+th{background:var(--accent);border-color:var(--accent);color:#fff;font-size:15px}
+.info td.k{background:var(--soft);color:var(--ink);font-weight:600}
+tfoot td{background:var(--soft);font-weight:700;color:var(--ink)}
+#tamt{font-size:19px}
+.notes{border:0;border-left:4px solid var(--accent);background:var(--soft);color:var(--ink);font-size:15px;border-radius:0 8px 8px 0;padding:12px 16px}
+.sign{font-size:15px;color:var(--ink)}
+@media (max-width:600px){
+  .paper{padding:20px 10px}
+  .head{min-height:66px;padding-bottom:10px}
+  .head h1{font-size:20px;letter-spacing:1px;padding-left:70px}
+  .logo{height:42px;top:8px}
+  table{font-size:12px}td,th{padding:6px 4px}th{font-size:11px}#tamt{font-size:13px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .bar,.cust,.pick{display:none!important}
+  .paper{max-width:none;padding:0 3px;border:0;border-radius:0;box-shadow:none}
+  .head h1{font-size:30px}
+  table{font-size:14px}td,th{padding:7px 9px}th{font-size:13px}#tamt{font-size:16px}
+  .notes{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -137,6 +177,7 @@ function renderItems(){
 }
 function render(){
   const c=CO[co];
+  document.body.className=co;
   $('#logo').src=c.logo; $('#title').textContent=c.title; $('#pricehead').textContent=c.price;
   $('#bank').src=c.bank; $('#stamp').style.display=c.stamp?'':'none';
   document.querySelectorAll('[data-co]').forEach(b=>b.classList.toggle('on',b.dataset.co===co));
