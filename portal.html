@@ -979,7 +979,7 @@ function switchMainTab(tab, btn) {
 }
 
 // ══════════════ Apple Module ══════════════
-const APPLE_DATA = [{"Apple Part #": "MDHJ4TA/A", "Apple Part Description": "MBA 13.6 SKY/10C GPU/16GB/1TB-TWN", "LOB": "Mac", "SUB LOB": "MacBook Air 13", "Estimated Delivery Date": "2026-12-24 15:00", "Shipping Status": "Released from Customs at Destination", "DN Quantity": 2}];
+const APPLE_DATA = [{"Apple Part #": "MDHJ4TA/A", "Apple Part Description": "MBA 13.6 SKY/10C GPU/16GB/1TB-TWN", "LOB": "Mac", "SUB LOB": "MacBook Air 13", "Estimated Delivery Date": "2026-12-24 15:00", "Shipping Status": "Forwarder CFS/Warehouse", "DN Quantity": 2}];
 
 const Apple = (() => {
   let sortCol = 'Estimated Delivery Date', sortAsc = true, filtered = [];
@@ -1728,7 +1728,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Set update times
-  const appleDate = '2026-12-23';
+  const appleDate = '2026-12-24';
   const esrDate   = '2026-12-21';
   const badge = document.getElementById('main-update-time');
   const ctoDate = '2026-12-23';
