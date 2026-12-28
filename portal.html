@@ -739,7 +739,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     </select>
     <select id="a-filter-sublob">
       <option value="">全部產品</option>
-<option>MacBook Air 13</option>
+<option>Mac Studio</option>
 </select>
     <select id="a-filter-status">
       <option value="">全部狀態</option>
@@ -979,7 +979,7 @@ function switchMainTab(tab, btn) {
 }
 
 // ══════════════ Apple Module ══════════════
-const APPLE_DATA = [{"Apple Part #": "MDHJ4TA/A", "Apple Part Description": "MBA 13.6 SKY/10C GPU/16GB/1TB-TWN", "LOB": "Mac", "SUB LOB": "MacBook Air 13", "Estimated Delivery Date": "2026-12-24 15:00", "Shipping Status": "Out For Delivery", "DN Quantity": 2}];
+const APPLE_DATA = [{"Apple Part #": "Z1U4", "Apple Part Description": "MAC STUDIO", "LOB": "Mac", "SUB LOB": "Mac Studio", "Estimated Delivery Date": "2026-12-29 08:00", "Shipping Status": "Shipment Picked Up", "DN Quantity": 1}];
 
 const Apple = (() => {
   let sortCol = 'Estimated Delivery Date', sortAsc = true, filtered = [];
@@ -1728,7 +1728,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Set update times
-  const appleDate = '2026-12-24';
+  const appleDate = '2026-12-28';
   const esrDate   = '2026-12-21';
   const badge = document.getElementById('main-update-time');
   const ctoDate = '2026-12-25';
